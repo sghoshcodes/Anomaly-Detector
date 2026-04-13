@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: stream-anomaly-detector
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: stream-anomaly-detector
+      auto-offset-reset: earliest
+
+server:
+  port: 8080
+
+app:
+  kafka:
+    topics:
+      raw-transactions: raw-transactions
+      anomaly-results: anomaly-results
